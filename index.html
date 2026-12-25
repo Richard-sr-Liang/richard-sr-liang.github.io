@@ -4,197 +4,259 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sirui (Richard) Liang</title>
-<meta name="description" content="Sirui (Richard) Liang, applied mathematics at UCLA. Numerical algorithms for modern hardware: solvers, optimizers, and mixed precision.">
+<meta name="description" content="Sirui (Richard) Liang, applied mathematics at UCLA. Numerical algorithms for modern hardware: multigrid, iterative solvers, optimization, and mixed precision.">
+<meta name="color-scheme" content="light dark">
 <style>
   :root {
-    --bg: #fbfbf9;
-    --fg: #1d1d1b;
-    --muted: #5f5f5a;
-    --line: #e4e3de;
-    --accent: #2b5d8a;
-    --card: #ffffff;
+    --bg: #ffffff; --soft: #f5f7f8; --fg: #16202a; --muted: #5a6773;
+    --line: #e1e6ea; --accent: #1f6f8b; --warm: #c2562d;
+    --sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #151514;
-      --fg: #ecebe6;
-      --muted: #a6a59e;
-      --line: #2f2f2c;
-      --accent: #8fb8de;
-      --card: #1c1c1a;
+      --bg: #10161b; --soft: #182026; --fg: #e8edf0; --muted: #9dabb6;
+      --line: #29343c; --accent: #74c0d8; --warm: #ee9468;
     }
   }
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--fg);
-    font: 16px/1.65 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  }
-  main { max-width: 760px; margin: 0 auto; padding: 56px 20px 80px; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 76px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.65 var(--sans); }
   a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 4px; font-weight: 600; }
-  h2 {
-    font: 600 0.8rem/1 system-ui, -apple-system, "Segoe UI", sans-serif;
-    letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
-    margin: 48px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--line);
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+  img { display: block; max-width: 100%; height: auto; }
+  p { margin: 0 0 14px; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+
+  nav { position: sticky; top: 0; z-index: 2; background: var(--bg); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 56px; }
+  nav a { color: var(--muted); font-size: 0.92rem; }
+  nav .name { color: var(--fg); font-weight: 600; white-space: nowrap; }
+  nav .menu { display: flex; gap: 22px; }
+
+  header { padding: 80px 0 64px; display: flex; gap: 48px; align-items: center; justify-content: space-between; }
+  header .photo { width: 168px; height: 168px; border-radius: 20px; object-fit: cover; flex: none; }
+  h1 { font-size: clamp(2.2rem, 6vw, 3.3rem); line-height: 1.08; letter-spacing: -0.03em; font-weight: 700; margin: 0 0 12px; text-wrap: balance; }
+  .role { color: var(--muted); margin: 0 0 22px; }
+  .lead { font-size: 1.16rem; line-height: 1.6; max-width: 43rem; margin: 0 0 26px; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { display: inline-block; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; color: var(--fg); font-size: 0.93rem; font-weight: 500; }
+  .btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+  .btn.main { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  .btn.main:hover { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 1.6rem; letter-spacing: -0.02em; line-height: 1.2; margin: 0 0 28px; }
+  h3 { font-size: 1.32rem; line-height: 1.3; letter-spacing: -0.012em; margin: 0 0 6px; text-wrap: balance; }
+  .meta { color: var(--muted); font-size: 0.92rem; margin: 0 0 14px; }
+  .text { max-width: 44rem; }
+  ul { margin: 0 0 20px; padding-left: 20px; }
+  li { margin: 0 0 8px; }
+  li::marker { color: var(--accent); }
+
+  sup { line-height: 0; font-size: 0.65em; }
+  figure { margin: 0; }
+  figure img { width: 100%; border-radius: 12px; border: 1px solid var(--line); background: #fff; }
+  .render { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+  .render img { border: 0; border-radius: 0; }
+  figcaption { color: var(--muted); font-size: 0.88rem; line-height: 1.5; margin-top: 10px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 28px 0 0; }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 30px 0; padding: 0; }
+  .stats div { border-left: 3px solid var(--warm); padding-left: 16px; }
+  .stats dt { font-size: 1.9rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .stats dd { margin: 4px 0 0; color: var(--muted); font-size: 0.9rem; line-height: 1.45; }
+
+  .second { margin-top: 60px; }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .card { background: var(--soft); border-radius: 14px; padding: 24px; }
+  .card h3 { font-size: 1.12rem; }
+  .card p:last-child { margin-bottom: 0; }
+  .card.wide { grid-column: 1 / -1; }
+  .card figure { margin-top: 18px; }
+  .card figure img { aspect-ratio: 16 / 10; object-fit: contain; }
+  .card .dark img { background: #000; }
+
+  .pub { max-width: 46rem; margin: 0 0 22px; }
+  .pub strong.t { display: block; font-size: 1.06rem; line-height: 1.4; }
+  details { margin-top: 8px; font-size: 0.92rem; }
+  summary { cursor: pointer; color: var(--accent); width: fit-content; }
+  pre { background: var(--soft); border-radius: 10px; padding: 14px 16px; overflow-x: auto; font-size: 0.82rem; line-height: 1.55; }
+  footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--muted); font-size: 0.88rem; }
+
+  @media (max-width: 720px) {
+    header { flex-direction: column-reverse; align-items: flex-start; gap: 24px; padding: 48px 0 44px; }
+    header .photo { width: 112px; height: 112px; }
+    section { padding: 44px 0; }
+    .pair, .cards, .stats { grid-template-columns: 1fr; }
+    .stats { gap: 18px; }
+    .render { padding: 12px; }
+    nav .menu { gap: 15px; }
+    nav .name { display: none; }
   }
-  h3 { font-size: 1.1rem; margin: 0 0 2px; font-weight: 600; }
-  p { margin: 0 0 12px; }
-  .sub { color: var(--muted); margin: 0 0 16px; }
-  .links { font: 0.95rem/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; display: flex; flex-wrap: wrap; gap: 6px 18px; }
-  header { display: flex; gap: 28px; align-items: center; }
-  header img { width: 132px; height: 132px; border-radius: 50%; object-fit: cover; flex: none; background: var(--line); }
-  @media (max-width: 560px) { header { flex-direction: column; align-items: flex-start; gap: 16px; } header img { width: 104px; height: 104px; } }
-  .question {
-    margin: 20px 0 0; padding: 14px 18px; border-left: 3px solid var(--accent);
-    background: var(--card); font-style: italic;
-  }
-  .item { margin: 0 0 32px; }
-  .meta { font: 0.88rem/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--muted); margin: 0 0 8px; }
-  .item ul { margin: 6px 0 0; padding-left: 20px; }
-  .item li { margin: 0 0 4px; }
-  figure { margin: 14px 0 0; }
-  figure img, figure video { width: 100%; border-radius: 6px; border: 1px solid var(--line); display: block; background: var(--card); }
-  figcaption { font: 0.85rem/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--muted); margin-top: 6px; }
-  .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
-  .gallery figure { margin: 0; }
-  .gallery img { aspect-ratio: 16 / 10; object-fit: contain; background: #f6f6f2; }
-  @media (max-width: 560px) { .gallery { grid-template-columns: 1fr; } }
-  .tag {
-    display: inline-block; font: 600 0.72rem/1 system-ui, sans-serif; letter-spacing: 0.04em;
-    padding: 4px 7px; border-radius: 4px; border: 1px solid var(--line); color: var(--muted); margin-left: 6px; vertical-align: 2px;
-  }
-  .pub { margin: 0 0 12px; }
-  footer { margin-top: 56px; font: 0.85rem/1.5 system-ui, sans-serif; color: var(--muted); }
 </style>
 </head>
 <body>
-<main>
 
-<header>
-  <!-- Replace with your photo, or delete this line -->
-  <img src="assets/photo.jpg" alt="Sirui Liang" onerror="this.remove()">
-  <div>
-    <h1>Sirui (Richard) Liang</h1>
-    <p class="sub">B.S. Applied Mathematics, UCLA (expected June 2027)</p>
-    <div class="links">
-      <a href="mailto:liangsirui1122@ucla.edu">Email</a>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="name" href="#top">Sirui Liang</a>
+    <div class="menu">
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#projects">Projects</a>
       <a href="cv.pdf">CV</a>
-      <a href="https://github.com/richard-sr-liang">GitHub</a>
-      <!-- <a href="https://scholar.google.com/...">Google Scholar</a> -->
     </div>
   </div>
+</nav>
+
+<main class="wrap" id="top">
+
+<header>
+  <div>
+    <h1>Sirui (Richard) Liang</h1>
+    <p class="role">B.S. Applied Mathematics, UCLA (expected June 2027)</p>
+    <p class="lead">
+      I work on numerical algorithms that have to run fast on real hardware: multigrid, preconditioned
+      iterative solvers, and mixed-precision methods for nonlinear simulation. I came to computation from proofs
+      of existence and uniqueness, and I am also interested in optimization, especially the preconditioners hidden
+      inside optimizers for neural networks.
+    </p>
+    <div class="links">
+      <a class="btn main" href="https://arxiv.org/abs/2612.25334">Read the preprint</a>
+      <a class="btn" href="cv.pdf">CV</a>
+      <a class="btn" href="https://github.com/richard-sr-liang">GitHub</a>
+      <a class="btn" href="mailto:liangsirui1122@g.ucla.edu">Email</a>
+    </div>
+  </div>
+  <!-- Shows automatically once assets/photo.jpg exists -->
+  <img class="photo" src="assets/photo.jpg" alt="Sirui Liang" onerror="this.remove()">
 </header>
 
-<h2>About</h2>
-<p>
-  I am an applied mathematics student at UCLA. I came to computation from proofs of existence and uniqueness,
-  and I now work on numerical algorithms that have to run fast on real hardware: preconditioned iterative
-  solvers, multigrid, and mixed-precision methods for nonlinear, energy-based simulation.
-  I am also interested in optimization, especially the preconditioners hidden inside optimizers for neural networks.
-</p>
-<p class="question">
-  A good algorithm is good on a particular machine, not in the abstract.
-  I want to understand how algorithms should change as hardware changes, starting with where a solver really needs precision.
-</p>
+<section id="research">
+  <h2>Research</h2>
 
-<h2>Research</h2>
+  <article>
+    <h3>MixedMG: GPU multigrid for mixed FEM with frictional contact</h3>
+    <p class="meta">UCLA &middot; Advisor: Prof. Chenfanfu Jiang &middot; Aug 2026 &ndash; present &middot; <a href="https://arxiv.org/abs/2612.25334">arXiv:2612.25334</a></p>
+    <div class="text">
+      <p>
+        Mixed finite elements simulate very stiff materials robustly, but every Newton step ends in a large sparse
+        linear system that is usually handed to a direct solver on the CPU. MixedMG solves that system on the GPU
+        with a mixed-precision multigrid preconditioner, including contact and friction.
+      </p>
+    </div>
 
-<div class="item">
-  <h3>GPU solvers for stiff mixed finite element simulation <span class="tag">ongoing</span></h3>
-  <p class="meta">Independent research, UCLA &middot; Advisor: Prof. Chenfanfu Jiang &middot; Aug 2026 &ndash; present</p>
-  <p>
-    Mixed finite element methods simulate very stiff materials robustly, but every Newton step ends in a large
-    sparse linear system, usually handed to a direct solver on the CPU. I am building a parallel GPU solver to replace it.
-  </p>
-  <ul>
-    <li>Derived a compliance-preconditioned dual formulation whose conditioning stays bounded as uniform stiffness grows, pinpointing mesh dependence as the main bottleneck.</li>
-    <li>Built an energy-minimization, mesh-aware multigrid Newton-PCG solver in CUDA with mixed precision (FP64 outer PCG and coarse solve, FP32 V-cycle), achieving 7&ndash;34&times; GPU speedups over a multicore CPU direct solver on elastic benchmarks.</li>
-    <li>Extended the solver to frictional contact and plasticity, and plugged the mesh-aware coarse space into StiffGIPC as a preconditioner (up to 4.45&times; end-to-end speedup on stiff contact scenes, completing a 494k-element scene where the original solver diverged).</li>
-  </ul>
-  <p class="meta">Manuscript in preparation.</p>
-  <figure>
-    <img src="assets/house-of-cards-keyframes.png" alt="House of cards frictional contact collapse keyframes">
-    <figcaption>Frictional contact impact and collapse of a multi-tier house of cards simulated with our GPU mixed-FEM solver (200 fps, friction 0.6).</figcaption>
-  </figure>
-  <div class="gallery">
     <figure>
-      <img src="assets/bunnies-contact.png" alt="Soft and hard bunnies contact simulation">
-      <figcaption>High-contrast soft/stiff multi-body contact (1.12M tetrahedra).</figcaption>
+      <div class="render"><img src="assets/mixedmg-teaser.jpg" width="2400" height="524" alt="Three simulations: a ball collapsing a house of cards, a crab with a stiff shell and soft joints landing, and a sedan roof before and after crushing"></div>
+      <figcaption>A ball strikes a stack of 10 GPa cards; a crab whose shell is 10<sup>5</sup> times as stiff as its joints; a sedan roof that stays dented after crushing.</figcaption>
     </figure>
+
+    <dl class="stats">
+      <div><dt>12.9&times;</dt><dd>faster time stepping than the CPU direct solver CHOLMOD on one million tetrahedra</dd></div>
+      <div><dt>7.45&times;</dt><dd>faster than Stiff-GIPC on the 10 GPa house of cards</dd></div>
+      <div><dt>10<sup>5</sup>&times;</dt><dd>stiffness contrast within a single body, in frictional contact</dd></div>
+    </dl>
+
+    <div class="text">
+      <ul>
+        <li><strong>A coarse space that follows the deformation.</strong> Interpolation weights computed at rest can strain rigid motions once the mesh deforms. MixedMG reuses the element rotations already present in the mixed formulation to correct the weights, without changing their sparsity pattern.</li>
+        <li><strong>Iteration counts that stay low.</strong> PCG iterations are nearly independent of mesh size, and convergence holds over a wide range of stiffness.</li>
+        <li><strong>Large stiffness contrasts.</strong> Adding the rigid modes of each stiff region to the preconditioner captures how those regions move across soft joints.</li>
+        <li><strong>Theory.</strong> I also derived a compliance-preconditioned dual formulation for a mixed FEM subproblem and proved that its effective condition number stays bounded as stiffness grows uniformly on a fixed mesh.</li>
+      </ul>
+    </div>
+
+    <div class="pair">
+      <figure>
+        <div class="render"><img src="assets/mixedmg-cards.jpg" width="1600" height="568" alt="Four snapshots of a house of cards collapsing after a ball hits it"></div>
+        <figcaption>Collapse of the 10 GPa card stack (494k tetrahedra), with cumulative simulation wall time below each frame.</figcaption>
+      </figure>
+      <figure>
+        <div class="render"><img src="assets/mixedmg-sedan.jpg" width="1600" height="535" alt="Sedan roof after unloading: the elastic roof recovers, the plastic roof stays crushed"></div>
+        <figcaption>Sedan roof after unloading. The elastic roof springs back; with J2 plasticity the dent remains.</figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <article class="second">
+    <h3>Stability of the homeotropic state in cholesteric liquid crystals</h3>
+    <p class="meta">SUAMI REU, Carnegie Mellon University &middot; Mentor: Prof. Andrew Hicks &middot; May &ndash; July 2026</p>
+    <div class="text">
+      <p>
+        With two other students, I simulated the Landau&ndash;de Gennes Q-tensor model with weak surface anchoring in
+        Firedrake. I derived an energy-based metric that tells a real helical twist from a uniform tilt, and found that
+        the twist in a 3D cholesteric slab collapses abruptly once the anchoring strength passes a critical value.
+      </p>
+    </div>
     <figure>
-      <img src="assets/rope-twist.png" alt="Three-strand 2.5 GPa nylon rope twisting simulation">
-      <figcaption>Three-strand 2.5 GPa nylon rope under sustained frictional self-contact.</figcaption>
+      <img src="assets/jmm-poster.png" alt="JMM 2027 poster" onerror="this.parentElement.remove()">
+      <figcaption>Poster accepted at the Joint Mathematics Meetings 2027.</figcaption>
     </figure>
+  </article>
+</section>
+
+<section id="publications">
+  <h2>Preprint and presentations</h2>
+  <div class="pub">
+    <strong class="t">GPU Multigrid Preconditioning for Mixed Variational FEM with Frictional Contact</strong>
+    <strong>Sirui Liang</strong>, Yunuo Chen, Yin Yang, Chenfanfu Jiang.
+    <a href="https://arxiv.org/abs/2612.25334">arXiv:2612.25334</a>, 2026.
+    <a href="https://arxiv.org/pdf/2612.25334">PDF</a>
+    <details>
+      <summary>BibTeX</summary>
+<pre>@misc{liang2026mixedmg,
+  title         = {GPU Multigrid Preconditioning for Mixed Variational FEM with Frictional Contact},
+  author        = {Liang, Sirui and Chen, Yunuo and Yang, Yin and Jiang, Chenfanfu},
+  year          = {2026},
+  eprint        = {2612.25334},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.GR}
+}</pre>
+    </details>
   </div>
-</div>
+  <div class="pub">
+    <strong class="t">Stability of the Homeotropic State in Cholesteric Liquid Crystals</strong>
+    P. Pant, <strong>S. Liang</strong>, X. Pan, A. Hicks. Poster #322, Joint Mathematics Meetings (JMM 2027),
+    Chicago, January 2027 (accepted). All authors contributed equally.
+  </div>
+</section>
 
-<div class="item">
-  <h3>Twists in nematic cholesteric liquid crystals</h3>
-  <p class="meta">SUAMI REU, Carnegie Mellon University &middot; Mentor: Prof. Andrew Hicks &middot; May &ndash; July 2026</p>
-  <p>
-    Finite element simulation of the Landau&ndash;de Gennes Q-tensor model with weak surface anchoring.
-    I derived metrics to tell a uniform tilt from a real twist, and found that the twist in a 3D cholesteric slab
-    collapses abruptly once the anchoring strength passes a critical value.
-  </p>
-  <figure>
-    <img src="assets/jmm-poster.png" alt="JMM 2027 poster" onerror="this.parentElement.remove()">
-    <figcaption>Poster accepted at the Joint Mathematics Meetings 2027.</figcaption>
-  </figure>
-</div>
-
-<h2>Course projects</h2>
-
-<div class="item">
-  <h3>Matrix- and tensor-structured neural network optimizers <span class="tag">in progress</span></h3>
-  <p class="meta">Math 277, Prof. Guido Mont&uacute;far &middot; Fall 2026</p>
-  <p>
-    Exploring geometry-aware optimizers that exploit the matrix and tensor structure of network weights,
-    and how randomized low-rank approximations can reduce preconditioning overhead at scale.
-  </p>
-</div>
-
-<div class="item">
-  <h3>Variable projection for neural network training</h3>
-  <p class="meta">Math 270C, Prof. Chenfanfu Jiang &middot; Spring 2026</p>
-  <p>
-    Reproduced the GNvpro method of Newman et al. in MATLAB and reimplemented it in Python,
-    analyzed inner least-squares precision effects, and extended variable projection to attention-based feature extractors.
-  </p>
-  <figure>
-    <img src="assets/270c.png" alt="Variable projection convergence comparison" onerror="this.parentElement.remove()">
-    <figcaption>Convergence comparison of GNvpro, LBFGSvpro, Gauss&ndash;Newton, and SGD by work units.</figcaption>
-  </figure>
-</div>
-
-<div class="item">
-  <h3>Conditioning transformer surrogates for reaction&ndash;diffusion PDEs</h3>
-  <p class="meta">Math 270A, Prof. Hayden Schaeffer &middot; Spring 2026 &middot; team of five</p>
-  <p>
-    Tested whether exact physical parameters or language-model text embeddings improve autoregressive transformer
-    surrogates. I ran the main experiments, including joint vs. family-specific training and short-history tests;
-    exact physical metadata reduced rollout error by about 19%.
-  </p>
-  <figure>
-    <img src="assets/270a.png" alt="Rollout error comparison" onerror="this.parentElement.remove()">
-    <figcaption>Relative L2 rollout error comparing joint vs. separate models with exact physical conditioning.</figcaption>
-  </figure>
-</div>
-
-<h2>Publications &amp; presentations</h2>
-<p class="pub">
-  P. Pant, <strong>S. Liang</strong>, X. Pan, A. Hicks.
-  &ldquo;Stability of the Homeotropic State in Cholesteric Liquid Crystals.&rdquo;
-  Poster #322, Joint Mathematics Meetings (JMM 2027), Chicago, January 2027 (accepted). All authors contributed equally.
-</p>
-<!-- After posting:
-<p class="pub">
-  <strong>S. Liang</strong>, C. Jiang. &ldquo;TITLE.&rdquo; arXiv:XXXX.XXXXX, 2026.
-</p>
--->
+<section id="projects">
+  <h2>Course projects</h2>
+  <div class="cards">
+    <article class="card wide">
+      <h3>Optimization and feature learning in neural networks</h3>
+      <p class="meta">Math 277, Prof. Guido Mont&uacute;far &middot; Fall 2026 &middot; with Ziqi Wei &middot; ongoing</p>
+      <p>How the choice of optimizer shapes what a network learns, and in what order. We are still working on this.</p>
+    </article>
+    <article class="card">
+      <h3>Variable projection for neural network training</h3>
+      <p class="meta">Math 270C, Prof. Chenfanfu Jiang &middot; Spring 2026</p>
+      <p>
+        Reproduced the GNvpro method of Newman et al. in MATLAB and Python, tested how the accuracy of each inner
+        least-squares solve affects training, and extended the method to attention-based feature extractors.
+      </p>
+      <figure class="dark">
+        <img src="assets/270c.png" loading="lazy" alt="Objective value against work units for four training methods" onerror="this.parentElement.remove()">
+        <figcaption>Convergence of GNvpro, LBFGSvpro, Gauss&ndash;Newton, and SGD by work units.</figcaption>
+      </figure>
+    </article>
+    <article class="card">
+      <h3>Transformer surrogates for reaction&ndash;diffusion PDEs</h3>
+      <p class="meta">Math 270A, Prof. Hayden Schaeffer &middot; Spring 2026 &middot; team of five</p>
+      <p>
+        Compared exact physical parameters with language-model text embeddings for conditioning an autoregressive
+        transformer. I ran the main experiments; exact parameters reduced rollout error by about 19%.
+      </p>
+      <figure>
+        <img src="assets/270a.png" loading="lazy" alt="Bar chart of rollout error for joint and separate models" onerror="this.parentElement.remove()">
+        <figcaption>Relative L2 rollout error, joint vs. separate models.</figcaption>
+      </figure>
+    </article>
+  </div>
+</section>
 
 <footer>Last updated December 2026.</footer>
 
